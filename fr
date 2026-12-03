@@ -1,0 +1,13 @@
+window.run = (acc = 0.89) => {
+  clearInterval(window._t);
+  window._t = setInterval(() => {
+    const q = document.querySelector('[class*="question-text"], [data-qa="game-question"]')?.innerText?.trim();
+    const els = [...document.querySelectorAll('svg g[data-q], svg path[data-q], [data-name]')];
+    const hit = els.find(e => (e.getAttribute('data-q') || e.getAttribute('data-name') || e.id)?.toLowerCase() === q?.toLowerCase());
+    if (!hit) return;
+    const bad = els.filter(e => e !== hit);
+    const pick = Math.random() < acc || !bad.length ? hit : bad[Math.floor(Math.random() * bad.length)];
+    pick.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  }, 450);
+};
+window.stop = () => clearInterval(window._t);
